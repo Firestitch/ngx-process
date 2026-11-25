@@ -117,6 +117,10 @@ export class FsProcesses {
         panelClass: 'fs-process-pane',
         position,
         disableClose: true,
+        // The dock outlives the screen that started it: a routed dialog that
+        // closes goes back in history, and that alone must not take a running
+        // or failed process, and its error, off the screen
+        closeOnNavigation: false,
         autoFocus: false,
         scrollStrategy: this._overlay.scrollStrategies.noop(),
         data: {
