@@ -123,7 +123,13 @@ export class Process<T extends unknown = unknown> extends Observable<T> {
     return this._target;
   }
 
+  // Only a process that has not ended can be cancelled: one that succeeded or
+  // failed keeps its result, and cancelled$ fires once
   public cancel(): void {
+    if (this.state !== ProcessState.Queued && this.state !== ProcessState.Running) {
+      return;
+    }
+
     this.setState(ProcessState.Cancelled);
   }
 

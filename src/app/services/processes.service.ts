@@ -7,7 +7,7 @@ import { StreamEventData } from '@firestitch/api';
 import { Queue } from '@firestitch/common';
 
 import { BehaviorSubject, EMPTY, Subject, throwError, timer } from 'rxjs';
-import { catchError, concatMap, take, tap } from 'rxjs/operators';
+import { catchError, concatMap, take, takeUntil, tap } from 'rxjs/operators';
 
 
 import { FsProcessDockComponent } from '../components/dock/dock.component';
@@ -191,6 +191,11 @@ export class FsProcesses {
 
             return throwError(e);
           }),
+          // Cancel lets go of the target, which aborts the request behind it so the
+          // server stops too, and frees the queue slot. Last in the chain, so nothing
+          // the target would still have said (a message, success, a failure) can
+          // overwrite Cancelled, and a process cancelled while it waits never starts
+          takeUntil(process.cancelled$),
         ),
     );
   }
