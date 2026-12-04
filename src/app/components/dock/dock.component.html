@@ -30,10 +30,13 @@
       <div
         class="message"
         (click)="viewProcess(process)">
-        @if (process.message$ | async) {
-          {{ process.name }}: {{ (process.message$ | async) || '' }}
-        } @else {
+        <div class="name">
           {{ process.name }}
+        </div>
+        @if (process.message$ | async; as message) {
+          <div class="small">
+            {{ message }}
+          </div>
         }
       </div>
       <div class="status">

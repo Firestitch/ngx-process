@@ -26,12 +26,19 @@
     color: rgb(111, 111, 111);
   }
 
+  // The process's name, and under it the last line it said, each cut short
+  // with an ellipsis before the spinner rather than wrapped, so the row keeps
+  // its height however long a streamed line is
   .message {
     flex-grow: 1;
     margin-right: 10px;
-    white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+
+    > div {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
     
   .status {
