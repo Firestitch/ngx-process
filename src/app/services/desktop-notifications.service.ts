@@ -33,6 +33,13 @@ export class FsProcessDesktopNotifications {
 
   public readonly enabled = computed(() => this.permission() === 'granted' && !this.off());
 
+  /**
+   * Turn on was pressed and the browser still has no answer: its prompt was
+   * closed, or it showed none (Chrome's quieter prompts leave only an icon in
+   * the address bar). The dock says where to answer it.
+   */
+  public readonly unanswered = signal(false);
+
   /** Offered in the dock until answered: on, or Not now. */
   public readonly prompt = computed(() => this.supported
     && this.permission() === 'default'
@@ -45,16 +52,28 @@ export class FsProcessDesktopNotifications {
     }
   }
 
-  /** Called from a click: some browsers (Firefox, Safari) answer a request only from one. */
+  /**
+   * Called from a click: some browsers (Firefox, Safari) answer a request
+   * only from one. Turning them on shows one at once, focus or not, so the
+   * person sees what they look like and that the computer lets them through:
+   * Windows' Do Not Disturb, or notifications off for the browser in the
+   * system's settings, swallows them without a word.
+   */
   public enable(): Promise<void> {
     this._setOff(false);
 
     if (this.permission() !== 'default') {
+      this._showConfirmation();
+
       return Promise.resolve();
     }
 
     return Notification.requestPermission()
-      .then((permission) => this.permission.set(permission))
+      .then((permission) => {
+        this.permission.set(permission);
+        this.unanswered.set(permission === 'default');
+        this._showConfirmation();
+      })
       .catch(() => null);
   }
 
@@ -86,6 +105,19 @@ export class FsProcessDesktopNotifications {
       return;
     }
 
+    this._notify(title, body);
+  }
+
+  private _showConfirmation(): void {
+    if (this.enabled()) {
+      this._notify(
+        'Desktop notifications are on',
+        'One shows here when a process finishes while you are in another window.',
+      );
+    }
+  }
+
+  private _notify(title: string, body: string): void {
     try {
       const notification = new Notification(title, { body, icon: this._faviconUrl() });
       notification.onclick = () => {

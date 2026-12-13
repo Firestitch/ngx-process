@@ -26,7 +26,11 @@
   @if (desktopNotifications.prompt()) {
     <div class="desktop-notifications">
       <div class="small">
-        Get a desktop notification when a process finishes?
+        @if (desktopNotifications.unanswered()) {
+          Allow them in the browser's prompt, or from the icon in the address bar.
+        } @else {
+          Get a desktop notification when a process finishes?
+        }
       </div>
       <div class="buttons">
         <button
