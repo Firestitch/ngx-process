@@ -13,8 +13,9 @@ import {
 
 import { ProcessState } from '../../enums/process-state';
 import { Process } from '../../models/process';
+import { FsProcessDesktopNotifications } from '../../services/desktop-notifications.service';
 import { LogComponent } from '../log';
-import { MatIconButton } from '@angular/material/button';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { CdkScrollable } from '@angular/cdk/scrolling';
@@ -29,6 +30,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
     standalone: true,
     imports: [
         MatDialogTitle,
+        MatButton,
         MatIconButton,
         MatDialogClose,
         MatIcon,
@@ -45,6 +47,7 @@ export class FsProcessDockComponent implements OnDestroy, OnInit {
   private _dialogRef = inject<MatDialogRef<FsProcessDockComponent>>(MatDialogRef);
   private _dialog = inject(MatDialog);
 
+  public desktopNotifications = inject(FsProcessDesktopNotifications);
 
   public processes$: Observable<Process[]>;
   public failed = 0;
@@ -74,6 +77,7 @@ export class FsProcessDockComponent implements OnDestroy, OnInit {
 
   public ngOnInit(): void {
     this.processes$ = this._dialogData.activeProcesses$;
+    this.desktopNotifications.refresh();
     const wakeLockRequest = (navigator as any).wakeLock?.request('screen');
 
     if(wakeLockRequest) {

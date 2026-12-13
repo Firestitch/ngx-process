@@ -18,6 +18,8 @@ import { ProcessConfig } from '../interfaces';
 import { IProcess } from '../interfaces/process';
 import { Process } from '../models/process';
 
+import { FsProcessDesktopNotifications } from './desktop-notifications.service';
+
 
 @Injectable({
   providedIn: 'root',
@@ -25,6 +27,7 @@ import { Process } from '../models/process';
 export class FsProcesses {
   private _dialog = inject(MatDialog);
   private _overlay = inject(Overlay);
+  private _desktopNotifications = inject(FsProcessDesktopNotifications);
 
 
   private _queue = new Queue(3);
@@ -176,6 +179,7 @@ export class FsProcesses {
             complete: () => {
               process.message = '';
               process.setState(ProcessState.Success);
+              this._desktopNotifications.show(process.name, 'Finished');
             },
           }),
           catchError((e) => {
@@ -188,6 +192,7 @@ export class FsProcesses {
             process.message = message;
             process.error = formatError(e);
             process.setState(ProcessState.Failed);
+            this._desktopNotifications.show(process.name, message ? `Failed: ${message}` : 'Failed');
 
             return throwError(e);
           }),

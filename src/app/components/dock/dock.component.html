@@ -23,6 +23,28 @@
   </div>
 </div>
 <mat-dialog-content>
+  @if (desktopNotifications.prompt()) {
+    <div class="desktop-notifications">
+      <div class="small">
+        Get a desktop notification when a process finishes?
+      </div>
+      <div class="buttons">
+        <button
+          type="button"
+          mat-button
+          color="primary"
+          (click)="desktopNotifications.enable()">
+          Turn on
+        </button>
+        <button
+          type="button"
+          mat-button
+          (click)="desktopNotifications.disable()">
+          Not now
+        </button>
+      </div>
+    </div>
+  }
   @for (process of processes$ | async; track process) {
     <div
       class="process"
