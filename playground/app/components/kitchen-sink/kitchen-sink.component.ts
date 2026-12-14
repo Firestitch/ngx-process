@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
 
 import { FsApi, RequestMethod, StreamEventData } from '@firestitch/api';
-import { FsProcess } from '@firestitch/package';
+import { FsProcess, FsProcessDesktopNotifications } from '@firestitch/package';
 
-import { Observable, of, Subject, timer } from 'rxjs';
-import { delay, map, takeUntil } from 'rxjs/operators';
+import { Observable, of, Subject, throwError, timer } from 'rxjs';
+import { delay, map, switchMap, takeUntil } from 'rxjs/operators';
 
 import { TEST_URL } from 'playground/app/injectors';
 import { MatButton } from '@angular/material/button';
@@ -25,8 +25,24 @@ export class KitchenSinkComponent implements OnDestroy {
 
 
   public config = {};
+  public desktopNotifications = inject(FsProcessDesktopNotifications);
 
   private _destroy$ = new Subject();
+
+  // Long enough to switch to another window before it ends
+  public finishInFive(): void {
+    this._process.run('Finish in 5 sec', timer(5000));
+  }
+
+  public failInFive(): void {
+    this._process.run(
+      'Fail in 5 sec',
+      timer(5000)
+        .pipe(
+          switchMap(() => throwError(() => 'Something bad happened')),
+        ),
+    );
+  }
 
   public exportAccounts(): void {
     const request = of({

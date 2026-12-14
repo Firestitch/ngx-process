@@ -1,3 +1,25 @@
+<h2>Desktop Notifications</h2>
+<p>
+  Start one and turn them on with the bell in the dock. One shows when it ends.
+</p>
+<p>
+  Browser permission: {{ desktopNotifications.permission() }}
+</p>
+<div class="fs-row.gap-sm.wrap">
+  <button
+      mat-raised-button
+      (click)="finishInFive()">
+    Finish in 5 sec
+  </button>
+
+  <button
+      mat-raised-button
+      (click)="failInFive()">
+    Fail in 5 sec
+  </button>
+</div>
+
+<h2>Processes</h2>
 <div class="fs-row.gap-sm.wrap">
   <button
       mat-raised-button
