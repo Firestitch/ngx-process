@@ -85,20 +85,9 @@
   }
 }
 
-// The offer of desktop notifications, above the processes until it is answered
-.desktop-notifications {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  padding: 4px 0 8px;
-  border-bottom: 1px solid rgb(0 0 0 / 12%);
-
-  .buttons {
-    display: flex;
-    flex-shrink: 0;
-  }
+// Material takes this off content right under a title, and the notification settings are between them
+fs-process-desktop-notifications-settings + .mat-mdc-dialog-content {
+  padding-top: 0;
 }
 
 .title-container {

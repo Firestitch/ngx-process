@@ -1,0 +1,49 @@
+<fs-dialog>
+  <fs-dialog-title>
+    Not seeing notifications?
+  </fs-dialog-title>
+  <mat-dialog-content>
+    <div>Your computer may be holding them back. To let them through:</div>
+    <ol>
+      @switch (operatingSystem) {
+        @case (OperatingSystem.Windows) {
+          <li>
+            Open <b>Settings</b>, then <b>System</b>, then <b>Notifications</b>.
+            <a href="ms-settings:notifications">Open it</a>
+          </li>
+          <li>Turn <b>Notifications</b> on and <b>Do not disturb</b> off.</li>
+          <li>Scroll down the list of apps to <b>{{ browserName }}</b> and turn it on.</li>
+        }
+        @case (OperatingSystem.Mac) {
+          <li>
+            Open <b>System Settings</b>, then <b>Notifications</b>.
+            <a href="x-apple.systempreferences:com.apple.Notifications-Settings.extension">Open it</a>
+          </li>
+          <li>Select <b>{{ browserName }}</b> and turn on <b>Allow notifications</b>.</li>
+          <li>In the menu bar, open <b>Control Center</b> and turn off <b>Do Not Disturb</b>.</li>
+        }
+        @default {
+          <li>Open your computer's notification settings.</li>
+          <li>Turn <b>Do Not Disturb</b> off.</li>
+          <li>Turn notifications on for <b>{{ browserName }}</b>.</li>
+        }
+      }
+    </ol>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <fs-form-dialog-actions [save]="false">
+      <button
+          type="button"
+          mat-button
+          (click)="desktopNotifications.allowed()">
+        Show a test
+      </button>
+      <button
+          type="button"
+          mat-button
+          [mat-dialog-close]="null">
+        Close
+      </button>
+    </fs-form-dialog-actions>
+  </mat-dialog-actions>
+</fs-dialog>

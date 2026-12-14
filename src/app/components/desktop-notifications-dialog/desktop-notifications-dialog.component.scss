@@ -1,0 +1,61 @@
+// The browser's address bar, or Safari's path to the setting, as it looks there
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin: 16px 0;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border-radius: 21px;
+  background-color: var(--fs-color-hover, rgba(0, 0, 0, 0.04));
+
+  mat-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
+
+// What to click, ringed
+.target {
+  padding: 2px 10px;
+  border-radius: 13px;
+  background-color: var(--fs-surface-background, #fff);
+  outline: 2px solid var(--fs-color-primary, #2196f3);
+}
+
+.target-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+
+.address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+  color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
+}

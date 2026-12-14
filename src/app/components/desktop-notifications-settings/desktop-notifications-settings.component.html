@@ -1,0 +1,56 @@
+<!-- Kept in the page while closed so it can slide, and out of reach of Tab and screen readers -->
+<div
+    class="settings"
+    [class.open]="open()"
+    [attr.inert]="open() ? null : ''">
+  <div class="slide">
+    <div class="content">
+      @if (desktopNotifications.enabled()) {
+        <div>
+          <div>Desktop notifications are on</div>
+          <button
+              type="button"
+              class="help small"
+              (click)="openHelp()">
+            Not seeing them?
+          </button>
+        </div>
+        <div class="buttons">
+          <button
+              type="button"
+              mat-button
+              (click)="desktopNotifications.disable()">
+            Turn off
+          </button>
+        </div>
+      } @else {
+        @if (desktopNotifications.asking()) {
+          <div>
+            <div>Waiting for {{ browserName }}…</div>
+            <div class="small">No prompt? Click the bell in the address bar.</div>
+          </div>
+        } @else if (desktopNotifications.undecided()) {
+          <div>Get a desktop notification when a process finishes?</div>
+        } @else {
+          <div>Desktop notifications are off</div>
+        }
+        <div class="buttons">
+          <button
+              type="button"
+              mat-button
+              (click)="turnOn()">
+            Turn on
+          </button>
+          @if (desktopNotifications.undecided()) {
+            <button
+                type="button"
+                mat-button
+                (click)="desktopNotifications.disable()">
+              Keep off
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

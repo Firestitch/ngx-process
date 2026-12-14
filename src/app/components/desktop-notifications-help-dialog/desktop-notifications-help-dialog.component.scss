@@ -1,0 +1,13 @@
+ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+}

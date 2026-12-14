@@ -1,0 +1,74 @@
+<fs-dialog>
+  <fs-dialog-title>
+    Allow desktop notifications
+  </fs-dialog-title>
+  <mat-dialog-content>
+    <div>
+      {{ browserName }} is blocking notifications for this site. To allow them:
+    </div>
+
+    <!-- Where to click, drawn: the steps under it say the same -->
+    <div
+        class="browser-bar"
+        aria-hidden="true">
+      @if (browser === Browser.Safari) {
+        <span>Safari</span>
+        <mat-icon>chevron_right</mat-icon>
+        <span>Settings</span>
+        <mat-icon>chevron_right</mat-icon>
+        <span>Websites</span>
+        <mat-icon>chevron_right</mat-icon>
+        <span class="target">Notifications</span>
+      } @else {
+        <span class="target target-icon">
+          <mat-icon>{{ browser === Browser.Edge ? 'lock' : 'tune' }}</mat-icon>
+        </span>
+        <span class="address">{{ host }}</span>
+      }
+    </div>
+
+    <ol>
+      @switch (browser) {
+        @case (Browser.Safari) {
+          <li>In the menu bar, open <b>Safari</b>, then <b>Settings</b>, then <b>Websites</b>.</li>
+          <li>Select <b>Notifications</b> and set this site to <b>Allow</b>.</li>
+        }
+        @case (Browser.Firefox) {
+          <li>Click the <b>permissions</b> icon at the left of the address bar.</li>
+          <li>Beside <b>Send notifications</b>, click the <b>✕</b> on <b>Blocked</b>. This closes.</li>
+          <li>Click <b>Turn on</b> again and choose <b>Allow</b>.</li>
+        }
+        @case (Browser.Edge) {
+          <li>Click the <b>lock</b> icon at the left of the address bar.</li>
+          <li>Set <b>Notifications</b> to <b>Allow</b>.</li>
+        }
+        @default {
+          <li>Click the <b>site settings</b> icon at the left of the address bar.</li>
+          <li>Set <b>Notifications</b> to <b>Allow</b>.</li>
+        }
+      }
+      @if (browser !== Browser.Firefox) {
+        <li>That's it. This closes and notifications turn on by themselves.</li>
+      }
+    </ol>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <fs-form-dialog-actions [save]="false">
+      <div
+          class="waiting"
+          role="status">
+        <mat-progress-spinner
+            [diameter]="16"
+            mode="indeterminate">
+        </mat-progress-spinner>
+        Waiting for you to allow it…
+      </div>
+      <button
+          type="button"
+          mat-button
+          [mat-dialog-close]="null">
+        Cancel
+      </button>
+    </fs-form-dialog-actions>
+  </mat-dialog-actions>
+</fs-dialog>

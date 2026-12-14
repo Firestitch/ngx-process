@@ -7,10 +7,27 @@
     </div>
     <div class="close">
       @if (timeToClose && readyToClose$ | async) {
-        <span
-          class="closing">
-          Closing in {{ closeIn$ | async }} sec
-        </span>
+        <!-- Not from under somebody reading the settings: it counts from the start once they are closed -->
+        @if (!settings.open()) {
+          <span
+            class="closing">
+            Closing in {{ closeIn$ | async }} sec
+          </span>
+        }
+      }
+      @if (desktopNotifications.supported) {
+        <button
+            type="button"
+            class="bell"
+            mat-icon-button
+            [attr.aria-label]="desktopNotifications.enabled() ? 'Desktop notifications are on' : 'Desktop notifications are off'"
+            [attr.aria-expanded]="settings.open()"
+            [matTooltip]="desktopNotifications.enabled() ? 'Desktop notifications are on' : 'Desktop notifications are off'"
+            (click)="settings.toggle()">
+          <mat-icon>
+            {{ desktopNotifications.enabled() ? 'notifications_active' : 'notifications_off' }}
+          </mat-icon>
+        </button>
       }
       <button
         mat-icon-button
@@ -22,33 +39,8 @@
     </div>
   </div>
 </div>
+<fs-process-desktop-notifications-settings #settings></fs-process-desktop-notifications-settings>
 <mat-dialog-content>
-  @if (desktopNotifications.prompt()) {
-    <div class="desktop-notifications">
-      <div class="small">
-        @if (desktopNotifications.unanswered()) {
-          Allow them in the browser's prompt, or from the icon in the address bar.
-        } @else {
-          Get a desktop notification when a process finishes?
-        }
-      </div>
-      <div class="buttons">
-        <button
-          type="button"
-          mat-button
-          color="primary"
-          (click)="desktopNotifications.enable()">
-          Turn on
-        </button>
-        <button
-          type="button"
-          mat-button
-          (click)="desktopNotifications.disable()">
-          Not now
-        </button>
-      </div>
-    </div>
-  }
   @for (process of processes$ | async; track process) {
     <div
       class="process"

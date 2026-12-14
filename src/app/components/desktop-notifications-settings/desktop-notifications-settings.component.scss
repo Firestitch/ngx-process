@@ -1,0 +1,40 @@
+// Slides by its one grid row growing from nothing to the height of what is in it
+.settings {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms ease;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
+}
+
+.slide {
+  overflow: hidden;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 24px 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 4px;
+  background-color: var(--fs-color-hover, rgba(0, 0, 0, 0.04));
+}
+
+// A link in looks: it opens something, under a line of text
+.help {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  flex-shrink: 0;
+}
